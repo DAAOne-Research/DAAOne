@@ -1,0 +1,17 @@
+{
+  "name": "da2one",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Implementation and experiments for DA2One anonymous tokens",
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "test": "node run.mjs test",
+    "check": "node run.mjs check",
+    "bench": "node run.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "mcl-wasm": "2.6.0"
+  }
+}
