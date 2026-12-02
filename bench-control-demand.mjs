@@ -22,6 +22,7 @@ const { values: options } = parseArgs({ options: {
   registered: { type: 'string', default: '1600' },
   active: { type: 'string', default: '0.01,0.1,1' },
   runs: { type: 'string', default: '3' },
+  'policy-rounds': { type: 'string' },
   verifiers: { type: 'string', default: '2' },
   'client-workers': { type: 'string', default: '8' },
   output: { type: 'string' },
@@ -35,6 +36,8 @@ const positive = (s) => {
 };
 const registered = positive(options.registered);
 const runs = positive(options.runs);
+const policyRounds = positive(options['policy-rounds'] ?? options.runs);
+assert.ok(policyRounds >= runs, '--policy-rounds must cover every measured round');
 const verifierCount = positive(options.verifiers);
 const clientWorkers = positive(options['client-workers']);
 const fractions = [...new Set(options.active.split(',').map(Number))];
@@ -47,7 +50,7 @@ const visitTag = (trial) => Buffer.from('demand/eligible-first-visit-' + trial);
 const spentTag = (trial) => Buffer.from('demand/alice-already-spent-' + trial);
 const restoreTag = (trial) => Buffer.from('demand/alice-first-after-restoration-' + trial);
 const warmTags = Array.from({ length: clientWorkers }, (_, i) => Buffer.from('demand/runtime-warmup-' + i));
-const tags = [oldTag, ...warmTags, ...Array.from({ length: runs * fractions.length }, (_, i) =>
+const tags = [oldTag, ...warmTags, ...Array.from({ length: policyRounds * fractions.length }, (_, i) =>
   [visitTag(i), spentTag(i), restoreTag(i)]).flat()];
 const policy = policyFor(...tags);
 
@@ -284,7 +287,8 @@ const report = {
     point_wasm: POINT_WASM_ENABLED, epoch_wasm: EPOCH_WASM_ENABLED,
     proof_reconstruction_batch: RECONSTRUCT_BATCH_ENABLED, pbb_update_window: PBB_UPDATE_WINDOW,
   },
-  config: { registered, eligible: registered - 1, active_fractions: fractions, runs, verifier_contexts: verifierCount, client_workers: clientWorkers },
+  config: { registered, eligible: registered - 1, active_fractions: fractions, runs,
+    policy_tags: tags.length, verifier_contexts: verifierCount, client_workers: clientWorkers },
   scope: {
     topology: 'One host, independent client processes over Node IPC, one issuer event loop and two verifier contexts, SQLite WAL synchronous=FULL. No external network RTT.',
     arrivals: 'Every active client first request is offered at t=0, the pause-command boundary. A fixed-size pool dispatches queued users in index order after replacement material is ready. All schemes replay identical logical arrival times and user order.',

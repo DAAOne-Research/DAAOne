@@ -1,0 +1,175 @@
+{
+  "benchmark": "selective-control-on-demand-reissue",
+  "backend": "bls12-381",
+  "usable_for_performance": true,
+  "command": [
+    "node",
+    "run-pressure.mjs"
+  ],
+  "environment": {
+    "node": "v24.22.1",
+    "cpu": "Intel(R) Core(TM) i5-14490F",
+    "platform": "win32",
+    "release": "10.0.28000",
+    "arch": "x64",
+    "logical_parallelism": 16,
+    "pairing_backend": "mcl-wasm",
+    "vector_miller": true,
+    "point_wasm": true,
+    "epoch_wasm": true,
+    "proof_reconstruction_batch": true,
+    "pbb_update_window": 3
+  },
+  "config": {
+    "registered": 1600,
+    "eligible": 1599,
+    "active_fractions": [
+      0.01,
+      0.1,
+      1
+    ],
+    "runs": 5,
+    "verifier_contexts": 2,
+    "client_workers": 8
+  },
+  "scope": {
+    "topology": "One host, independent client processes over Node IPC, one issuer event loop and two verifier contexts, SQLite WAL synchronous=FULL. No external network RTT.",
+    "arrivals": "Every active client first request is offered at t=0, the pause-command boundary. A fixed-size pool dispatches queued users in index order after replacement material is ready. All schemes replay identical logical arrival times and user order.",
+    "latency": "arrival_latency_ms includes context preparation, client-worker queueing, protocol IPC, client computations and server handling. service_ms measures each dispatched client request through acceptance, including IPC waits. Board client preparation includes opening its own SQLite connection, pragmas and schema checks. This is a bounded-client-process single-host burst, with no simulated WAN latency.",
+    "cutoff": "Every scheme invalidates the previous epoch immediately after authorization edits and before new context construction. The cutoff offset is measured. New generation availability is reported separately.",
+    "setup": "One roster per scheme is reused across rounds, with fresh epoch material and distinct tags for each trial. Registration and long-term key authentication are outside measured transitions. Initial GVRF issuance is eager; every subsequent rotation is on-demand.",
+    "restoration": "Alice first successful fresh-tag redemption is measured before any restored-Alice correctness probe. Alice keeps her user secret. Historical spent tags remain rejected.",
+    "bytes": "Canonical logical payloads. PBB client bytes are header and indexed entry representations, GVRF includes independent replacement-context delivery and issue request/reply. IP/TCP/TLS overhead is outside scope."
+  },
+  "trials": [],
+  "source_sha256": {
+    "bench-control-demand.mjs": "2bb6169e58d9a4a89835f3f3a7ad126d2f72b039874d5948f1b9970f1dca25f9",
+    "demand-client-pool.mjs": "cb2b4645af2f7529091fb4dc6645c8034fe6391a5209630fa79dbfeb96e40ae0",
+    "demand-client-worker.mjs": "bffbc84e1dcea5eef677267264226550344e3cf29f6b11245a00a1342183790c",
+    "gvrf-control-baseline.mjs": "766fd2d1c2f99f0a361a903ef0a56913d8ba65d7fd812887110b36c16d9f0c02",
+    "protocol.mjs": "fbb431797765f4ffa0e723eff054952039e2660e8ce0d404001a0874b3f89fb8",
+    "storage.mjs": "c53767a44db2e9939966fd747a42c6a5e0c6cc9cff5e2974c3f0cd78b233f916",
+    "baseline.mjs": "2252ceb84dc73af6e3afe85a47ca267f93865dc06f82dd0bb6207cd37ef72cce",
+    "wire.mjs": "bfa1b862453496d885a41c497eeecb0ddf5bb89aea8ec8427cb0c9a04aae45e9",
+    "package-lock.json": "56245d43b0a5d387123ad7ca18f0dfdef5e0abb9973ff55d43cae6a85d1de7ed"
+  },
+  "completed": true,
+  "provenance": {
+    "sources": [
+      {
+        "report": "control-on-demand-mcl-win.json",
+        "sha256": "c1d60f3452a69705be3c69c6f10e3eda7b6c36960ae50c4ded921d91fb688405",
+        "runs_per_cell": 3,
+        "command": [
+          "prototype/node-v24.22.1-win-x64/node.exe",
+          "prototype/bench-control-demand.mjs",
+          "--registered",
+          "1600",
+          "--active",
+          "0.01,0.1,1",
+          "--runs",
+          "3",
+          "--verifiers",
+          "2",
+          "--client-workers",
+          "8",
+          "--output",
+          "results/control-on-demand-mcl-win.json"
+        ]
+      },
+      {
+        "report": "pressure-new.json",
+        "sha256": "8debc01b507b7689185917b17ece0b5b441a6c31e3e0a63c7e663576d72b8096",
+        "runs_per_cell": 2,
+        "command": [
+          "prototype/node-v24.22.1-win-x64/node.exe",
+          "prototype/bench-control-demand.mjs",
+          "--registered",
+          "1600",
+          "--active",
+          "0.01,0.1,1",
+          "--runs",
+          "2",
+          "--verifiers",
+          "2",
+          "--client-workers",
+          "8",
+          "--output",
+          "pressure/pressure-new.json"
+        ],
+        "effective_driver_sha256": "15f5895824d4775331034922520ed9998556237697d2ea6ecee9e2f5b91db73b"
+      }
+    ],
+    "wrapper_sha256": "d6311e8b5b836cd9836b3b18a5269c2478df4c94bb92953014567edfe51a073e",
+    "original_driver_sha256": "2bb6169e58d9a4a89835f3f3a7ad126d2f72b039874d5948f1b9970f1dca25f9",
+    "change": "Only policy construction pins the original 3 rounds of tags while executing 2 new rounds.",
+    "policy": "Both sessions use exactly the original 36 tags, including all three original trial-tag sets per return load. Per-cell wire byte totals were matched across sessions.",
+    "sessions": "Each session initializes and warms one roster and client pool per scheme, then reuses it across its rounds. Scheme order continues its three-round rotation at global round 4. Each session uses fresh keys.",
+    "aggregation": "Median across five within-run first acceptances, and median across five within-run nearest-rank p95 completion times, per scheme and load."
+  },
+  "summary": [
+    {
+      "scheme": "da2one",
+      "active_users": 16,
+      "runs": 5,
+      "median_first_acceptance_ms": 8866.208300000057,
+      "median_within_run_p95_ms": 10842.461899999995
+    },
+    {
+      "scheme": "epoch_signature",
+      "active_users": 16,
+      "runs": 5,
+      "median_first_acceptance_ms": 23188.79870000016,
+      "median_within_run_p95_ms": 24055.124700000044
+    },
+    {
+      "scheme": "gvrf_on_demand",
+      "active_users": 16,
+      "runs": 5,
+      "median_first_acceptance_ms": 10641.171600000001,
+      "median_within_run_p95_ms": 14035.341800000053
+    },
+    {
+      "scheme": "da2one",
+      "active_users": 160,
+      "runs": 5,
+      "median_first_acceptance_ms": 8726.084600000177,
+      "median_within_run_p95_ms": 43795.35130000021
+    },
+    {
+      "scheme": "epoch_signature",
+      "active_users": 160,
+      "runs": 5,
+      "median_first_acceptance_ms": 22822.284699999727,
+      "median_within_run_p95_ms": 38155.996199999936
+    },
+    {
+      "scheme": "gvrf_on_demand",
+      "active_users": 160,
+      "runs": 5,
+      "median_first_acceptance_ms": 10630.408699999913,
+      "median_within_run_p95_ms": 71514.92659999989
+    },
+    {
+      "scheme": "da2one",
+      "active_users": 1599,
+      "runs": 5,
+      "median_first_acceptance_ms": 8883.424600000028,
+      "median_within_run_p95_ms": 374656.3463999997
+    },
+    {
+      "scheme": "epoch_signature",
+      "active_users": 1599,
+      "runs": 5,
+      "median_first_acceptance_ms": 23118.071099999826,
+      "median_within_run_p95_ms": 184606.68319999985
+    },
+    {
+      "scheme": "gvrf_on_demand",
+      "active_users": 1599,
+      "runs": 5,
+      "median_first_acceptance_ms": 10847.735900000087,
+      "median_within_run_p95_ms": 628428.9653000003
+    }
+  ]
+}

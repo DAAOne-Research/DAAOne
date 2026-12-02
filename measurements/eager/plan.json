@@ -1,0 +1,339 @@
+{
+  "source_sha256": {
+    "bench-control.mjs": "72bc9e6f6adaefb4e22dbec863a94d6e9f3b50a04f3e8493cca93ea2c94a174d",
+    "baseline.mjs": "2252ceb84dc73af6e3afe85a47ca267f93865dc06f82dd0bb6207cd37ef72cce",
+    "crypto.mjs": "cb93545b55c920a2b926476b4a0096de1e481a5ab98a15685b09fe1fee6dd7d7",
+    "gvrf-control-baseline.mjs": "766fd2d1c2f99f0a361a903ef0a56913d8ba65d7fd812887110b36c16d9f0c02",
+    "protocol.mjs": "fbb431797765f4ffa0e723eff054952039e2660e8ce0d404001a0874b3f89fb8",
+    "storage.mjs": "c53767a44db2e9939966fd747a42c6a5e0c6cc9cff5e2974c3f0cd78b233f916",
+    "wire.mjs": "bfa1b862453496d885a41c497eeecb0ddf5bb89aea8ec8427cb0c9a04aae45e9",
+    "crs.mjs": "92587c879d8381e847c266b4505929a0f644945a3027f73f31f539cfae694f08",
+    "epoch-chunk-proof.mjs": "39dca6911f098b3615d0ae4c597de32a0b086185e1ad95e233fcdeeccb0e19ba",
+    "epoch-wasm.mjs": "af3fe57de2f4460e4e2b91ec7f78f173da1f51cb29aedc089146b440aeeb436d",
+    "mcl-wasm-context.mjs": "92c22ecbcaa17b74ba310d342f6e90bde2cc7e3d93b87f8476ab979fb39fc2c1",
+    "pairing-wasm.mjs": "478fbe9eba3792e28abd95aa64f906b843749e27b6ca52411a338e677f49449c",
+    "proofs.mjs": "82829e63b5a678cd5ca8ee3d001ba4cba7f2989f596a78cad17a2a2664a51552",
+    "sps-eq.mjs": "52853dce04b5f9c68daa58fdfc13f74f4adc0bfb27845ebe548bc2e33796d07b",
+    "package-lock.json": "56245d43b0a5d387123ad7ca18f0dfdef5e0abb9973ff55d43cae6a85d1de7ed"
+  },
+  "archived_sha256": "2eda3164275a163d470235003c169a8b65107ffabee1cc7c4c28412bd7805813",
+  "node": "v24.22.1",
+  "staged_driver_sha256": "3f519f852e966e45d6bc3e13888145d60ebd407ca4458cedfe64b710ca11ad61",
+  "environment": {
+    "DA2ONE_PAIRING_WASM": "1",
+    "DA2ONE_MILLER_VEC": "1",
+    "DA2ONE_POINT_WASM": "1",
+    "DA2ONE_EPOCH_WASM": "1",
+    "DA2ONE_PBB_PRECOMPUTE": "1",
+    "DA2ONE_RECONSTRUCT_BATCH": "1"
+  },
+  "independent_runs_per_scheme_by_population": {
+    "50": 10,
+    "100": 10,
+    "200": 10,
+    "400": 10,
+    "800": 10,
+    "1600": 20
+  },
+  "blocks": [
+    {
+      "m": 50,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m50-r1-3.json"
+    },
+    {
+      "m": 100,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m100-r1-3.json"
+    },
+    {
+      "m": 200,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m200-r1-3.json"
+    },
+    {
+      "m": 400,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m400-r1-3.json"
+    },
+    {
+      "m": 800,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m800-r1-3.json"
+    },
+    {
+      "m": 1600,
+      "start": 0,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r1-3.json"
+    },
+    {
+      "m": 50,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m50-r4-6.json"
+    },
+    {
+      "m": 100,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m100-r4-6.json"
+    },
+    {
+      "m": 200,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m200-r4-6.json"
+    },
+    {
+      "m": 400,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m400-r4-6.json"
+    },
+    {
+      "m": 800,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m800-r4-6.json"
+    },
+    {
+      "m": 1600,
+      "start": 3,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r4-6.json"
+    },
+    {
+      "m": 50,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m50-r7-9.json"
+    },
+    {
+      "m": 100,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m100-r7-9.json"
+    },
+    {
+      "m": 200,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m200-r7-9.json"
+    },
+    {
+      "m": 400,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m400-r7-9.json"
+    },
+    {
+      "m": 800,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m800-r7-9.json"
+    },
+    {
+      "m": 1600,
+      "start": 6,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r7-9.json"
+    },
+    {
+      "m": 50,
+      "start": 9,
+      "count": 1,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m50-r10-10.json"
+    },
+    {
+      "m": 100,
+      "start": 9,
+      "count": 1,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m100-r10-10.json"
+    },
+    {
+      "m": 200,
+      "start": 9,
+      "count": 1,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m200-r10-10.json"
+    },
+    {
+      "m": 400,
+      "start": 9,
+      "count": 1,
+      "order": [
+        "da2one",
+        "epoch_signature",
+        "gvrf_key_rotation_reissue"
+      ],
+      "filename": "eager-m400-r10-10.json"
+    },
+    {
+      "m": 800,
+      "start": 9,
+      "count": 1,
+      "order": [
+        "epoch_signature",
+        "gvrf_key_rotation_reissue",
+        "da2one"
+      ],
+      "filename": "eager-m800-r10-10.json"
+    },
+    {
+      "m": 1600,
+      "start": 9,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r10-12.json"
+    },
+    {
+      "m": 1600,
+      "start": 12,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r13-15.json"
+    },
+    {
+      "m": 1600,
+      "start": 15,
+      "count": 3,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r16-18.json"
+    },
+    {
+      "m": 1600,
+      "start": 18,
+      "count": 2,
+      "order": [
+        "gvrf_key_rotation_reissue",
+        "da2one",
+        "epoch_signature"
+      ],
+      "filename": "eager-m1600-r19-20.json"
+    }
+  ],
+  "protocol": "One suspension and one restoration per trial. A fresh roster per three-round block (final block may be shorter); identical 24-tag policy in every block. One runtime process per block. Scheme order rotates with population position and within each block. Both verifiers run serially, and all honest and rejection probes of the source driver are enabled.",
+  "pooling": "All figure observations are fresh. The earlier three observations are archived separately because the historical eager GVRF module has no recorded source hash and predates the retained revision of that module. No samples are selected by timing or outcome."
+}

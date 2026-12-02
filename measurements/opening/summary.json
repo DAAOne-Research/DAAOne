@@ -1,0 +1,871 @@
+{
+  "completed": true,
+  "finished": "2026-12-01T11:43:23.669Z",
+  "records": 10,
+  "repetitions_per_record": 100,
+  "pairs": 1000,
+  "verified_pairs": 1000,
+  "fresh_evidence_hashes": 1000,
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "release": "10.0.28000",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) i5-14490F",
+    "logical_cpus": 16,
+    "ram_bytes": 16959070208,
+    "benchmark_threads": 1,
+    "curve": "bls12-381",
+    "pairing_backend": "mcl-wasm",
+    "vector_miller": true,
+    "point_wasm": true,
+    "epoch_wasm": true,
+    "proof_reconstruction_batch": true,
+    "pbb_update_window": 3
+  },
+  "source_sha256": {
+    "benchmark.mjs": "36ccbcb4e38455f1c26c6731026fca92e4a80de94c36fdb12a8a7cadd7adc1c8",
+    "protocol.mjs": "fbb431797765f4ffa0e723eff054952039e2660e8ce0d404001a0874b3f89fb8",
+    "proofs.mjs": "82829e63b5a678cd5ca8ee3d001ba4cba7f2989f596a78cad17a2a2664a51552",
+    "sps-eq.mjs": "52853dce04b5f9c68daa58fdfc13f74f4adc0bfb27845ebe548bc2e33796d07b",
+    "wire.mjs": "bfa1b862453496d885a41c497eeecb0ddf5bb89aea8ec8427cb0c9a04aae45e9",
+    "crypto.mjs": "cb93545b55c920a2b926476b4a0096de1e481a5ab98a15685b09fe1fee6dd7d7",
+    "crs.mjs": "92587c879d8381e847c266b4505929a0f644945a3027f73f31f539cfae694f08",
+    "epoch-chunk-proof.mjs": "39dca6911f098b3615d0ae4c597de32a0b086185e1ad95e233fcdeeccb0e19ba",
+    "epoch-wasm.mjs": "af3fe57de2f4460e4e2b91ec7f78f173da1f51cb29aedc089146b440aeeb436d",
+    "mcl-wasm-context.mjs": "92c22ecbcaa17b74ba310d342f6e90bde2cc7e3d93b87f8476ab979fb39fc2c1",
+    "pairing-wasm.mjs": "478fbe9eba3792e28abd95aa64f906b843749e27b6ca52411a338e677f49449c",
+    "package-lock.json": "56245d43b0a5d387123ad7ca18f0dfdef5e0abb9973ff55d43cae6a85d1de7ed"
+  },
+  "runner_sha256": "5d1b814a03efe0e022c33101fdcce899c3da112cbfddb7f686a8ee8a79a13b1e",
+  "first_fixture_created": "2026-12-01T11:15:10.360Z",
+  "sessions": [
+    {
+      "start": "2026-12-01T11:15:12.298Z",
+      "pid": 44544,
+      "resume_at": 0,
+      "excluded_warmups": 10
+    }
+  ],
+  "excluded_warmups_per_record_per_session": 1,
+  "order": "Round robin, one sequential pair for each record",
+  "evidence_bytes": [
+    58344
+  ],
+  "proof_bytes": [
+    58196
+  ],
+  "samples_sha256": "3d76b461ae4cca85ad5d59b7ea3bda7e7e98ff94c21639f3339e989d97670d02",
+  "overall": {
+    "open": {
+      "record_decode": {
+        "samples": 1000,
+        "mean_ms": 5.533344300003638,
+        "population_sd_ms": 1.0037280917919962,
+        "median_ms": 5.274100000009639,
+        "min_ms": 4.6260999999940395,
+        "max_ms": 16.3237999999983
+      },
+      "open": {
+        "samples": 1000,
+        "mean_ms": 1157.3367756000027,
+        "population_sd_ms": 99.98794812260985,
+        "median_ms": 1133.277849999955,
+        "min_ms": 1070.8893999999855,
+        "max_ms": 2014.8655999999028
+      },
+      "evidence_encode": {
+        "samples": 1000,
+        "mean_ms": 1.6228925000007985,
+        "population_sd_ms": 0.32349081445224526,
+        "median_ms": 1.520700000000943,
+        "min_ms": 1.3291999999200925,
+        "max_ms": 5.015800000001036
+      },
+      "total": {
+        "samples": 1000,
+        "mean_ms": 1164.4982552000022,
+        "population_sd_ms": 100.08289251349628,
+        "median_ms": 1140.2227499999572,
+        "min_ms": 1077.157300000079,
+        "max_ms": 2021.871599999955
+      }
+    },
+    "verify_open": {
+      "record_decode": {
+        "samples": 1000,
+        "mean_ms": 5.395651500003321,
+        "population_sd_ms": 0.6391398536931369,
+        "median_ms": 5.222349999996368,
+        "min_ms": 4.600300000049174,
+        "max_ms": 10.71710000000894
+      },
+      "evidence_decode": {
+        "samples": 1000,
+        "mean_ms": 129.12941699999897,
+        "population_sd_ms": 9.19543585067692,
+        "median_ms": 127.61135000002105,
+        "min_ms": 117.37200000000303,
+        "max_ms": 203.02019999999902
+      },
+      "verify_open": {
+        "samples": 1000,
+        "mean_ms": 372.5337657999982,
+        "population_sd_ms": 24.753658244913577,
+        "median_ms": 367.3957999999984,
+        "min_ms": 342.1152000001166,
+        "max_ms": 567.2214999999851
+      },
+      "total": {
+        "samples": 1000,
+        "mean_ms": 507.0681813000002,
+        "population_sd_ms": 30.680071222434332,
+        "median_ms": 500.3703000000096,
+        "min_ms": 470.18889999999374,
+        "max_ms": 709.9272000000346
+      }
+    }
+  },
+  "per_record": [
+    {
+      "record_index": 1,
+      "record_sha256": "9c24536cc6006b2b508543fecf3ff3b1c6fef07a12072a4ee3e3607dfd50cf88",
+      "client_sha256": "561100cb2ee715af722f5604f113380fab766b388cbd3d0702cf8f9dc2f70368",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.627938000010581,
+          "population_sd_ms": 0.5340218764740515,
+          "median_ms": 5.474000000016531,
+          "min_ms": 4.841499999994994,
+          "max_ms": 7.921899999957532
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1143.539973,
+          "population_sd_ms": 54.13039166916987,
+          "median_ms": 1129.2224500000011,
+          "min_ms": 1072.0581999999995,
+          "max_ms": 1433.5552000000025
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6296449999975813,
+          "population_sd_ms": 0.29831564370516916,
+          "median_ms": 1.5164999999979045,
+          "min_ms": 1.3704000000143424,
+          "max_ms": 2.906500000040978
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1150.8035980000047,
+          "population_sd_ms": 54.211257321343055,
+          "median_ms": 1136.0100999999559,
+          "min_ms": 1081.0602000000072,
+          "max_ms": 1440.79859999998
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.332522999996945,
+          "population_sd_ms": 0.5039081431906074,
+          "median_ms": 5.2109000000637025,
+          "min_ms": 4.63980000000447,
+          "max_ms": 7.863199999992503
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 128.60825100000275,
+          "population_sd_ms": 6.277631325419653,
+          "median_ms": 127.86180000012973,
+          "min_ms": 120.18900000001304,
+          "max_ms": 156.38630000001285
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 374.6229039999943,
+          "population_sd_ms": 28.158448049079155,
+          "median_ms": 369.2226500000106,
+          "min_ms": 344.9384999999311,
+          "max_ms": 520.4738999999827
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 508.57274199999847,
+          "population_sd_ms": 30.893469419628595,
+          "median_ms": 503.4788000000408,
+          "min_ms": 473.9890000000596,
+          "max_ms": 671.4714999999851
+        }
+      }
+    },
+    {
+      "record_index": 2,
+      "record_sha256": "847c2a7d97a75dd21123da8cbb397ff1823cf522f029b98317fa869d4490356f",
+      "client_sha256": "72212f996c9c37d6f4fc98a7586fd06ea8cd3b4e2bbfb8ce76a9b72eb7988059",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.775394000022898,
+          "population_sd_ms": 1.4677840736244459,
+          "median_ms": 5.295899999997346,
+          "min_ms": 4.77820000005886,
+          "max_ms": 12.760600000154227
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1151.3698340000074,
+          "population_sd_ms": 74.73037733498649,
+          "median_ms": 1131.8235000000277,
+          "min_ms": 1074.6408999999985,
+          "max_ms": 1572.7007999999914
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6414559999995253,
+          "population_sd_ms": 0.31966138749924433,
+          "median_ms": 1.5336499999830266,
+          "min_ms": 1.3389000000897795,
+          "max_ms": 3.815199999982724
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1158.7917420000006,
+          "population_sd_ms": 75.02232094744464,
+          "median_ms": 1138.9037499999831,
+          "min_ms": 1081.5217999999877,
+          "max_ms": 1580.265400000033
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.409639000008138,
+          "population_sd_ms": 0.6713132238955533,
+          "median_ms": 5.243799999996554,
+          "min_ms": 4.822199999995064,
+          "max_ms": 10.71710000000894
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 128.2389369999805,
+          "population_sd_ms": 8.777166584462812,
+          "median_ms": 128.24374999990687,
+          "min_ms": 118.3859999999404,
+          "max_ms": 197.92849999992177
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 368.73941899998914,
+          "population_sd_ms": 17.835951195462048,
+          "median_ms": 365.06455000001006,
+          "min_ms": 345.08869999996386,
+          "max_ms": 487.0556000000797
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 502.39703199999394,
+          "population_sd_ms": 25.481398269456054,
+          "median_ms": 499.35859999997774,
+          "min_ms": 471.9546000000555,
+          "max_ms": 690.5675999999512
+        }
+      }
+    },
+    {
+      "record_index": 3,
+      "record_sha256": "5ad7008bf751972c90eb53d62dadd91a2bf4516e9c7f3cc921b1abdae01f925e",
+      "client_sha256": "59d38a1d1f9c0132afb7ec29aa58286fd59cdf7a0043979ea5db3604bc1ef25d",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.526274999994748,
+          "population_sd_ms": 1.213095697822432,
+          "median_ms": 5.255449999996927,
+          "min_ms": 4.6868999999715015,
+          "max_ms": 16.3237999999983
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1143.7471430000028,
+          "population_sd_ms": 63.33452158337726,
+          "median_ms": 1125.697749999992,
+          "min_ms": 1075.7861000000266,
+          "max_ms": 1419.5757999999914
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.589717000003293,
+          "population_sd_ms": 0.21765161431305338,
+          "median_ms": 1.5230000001029111,
+          "min_ms": 1.349199999938719,
+          "max_ms": 2.6120000001974404
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1150.8680330000052,
+          "population_sd_ms": 63.43817603550663,
+          "median_ms": 1132.374450000003,
+          "min_ms": 1082.347400000086,
+          "max_ms": 1426.2571000000462
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.294475000002094,
+          "population_sd_ms": 0.5095256593016242,
+          "median_ms": 5.191100000018196,
+          "min_ms": 4.784699999960139,
+          "max_ms": 8.43350000004284
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 128.88779500001286,
+          "population_sd_ms": 7.81888783272726,
+          "median_ms": 127.25494999997318,
+          "min_ms": 118.39350000000559,
+          "max_ms": 167.23519999999553
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 369.96403999999245,
+          "population_sd_ms": 15.769857282835195,
+          "median_ms": 368.185150000063,
+          "min_ms": 348.0508999999147,
+          "max_ms": 435.5619000000006
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 504.15550700000546,
+          "population_sd_ms": 21.390451658535152,
+          "median_ms": 500.85570000000007,
+          "min_ms": 477.00070000020787,
+          "max_ms": 588.8700000000026
+        }
+      }
+    },
+    {
+      "record_index": 4,
+      "record_sha256": "03dddb9c0a7b7123a61ac26450178af484f55eebdc103266e890f7b3e423503a",
+      "client_sha256": "7a228896a8e6123c3cc979622ad04d97b79b58e1bceb347cb27c003f548de665",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.415174000003971,
+          "population_sd_ms": 0.9058457348399962,
+          "median_ms": 5.181649999998626,
+          "min_ms": 4.651499999919906,
+          "max_ms": 12.011399999959394
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1145.7133980000053,
+          "population_sd_ms": 60.07050947120295,
+          "median_ms": 1130.232549999986,
+          "min_ms": 1079.813099999912,
+          "max_ms": 1410.1111999999266
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.5900939999931143,
+          "population_sd_ms": 0.24188512266140796,
+          "median_ms": 1.5151499999919906,
+          "min_ms": 1.3580000000074506,
+          "max_ms": 3.0338999999221414
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1152.7236189999992,
+          "population_sd_ms": 60.252877094755185,
+          "median_ms": 1137.3894999999611,
+          "min_ms": 1085.905999999959,
+          "max_ms": 1416.4209000000264
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.4072720000047045,
+          "population_sd_ms": 0.7378949615131069,
+          "median_ms": 5.16829999993206,
+          "min_ms": 4.600300000049174,
+          "max_ms": 8.541100000031292
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 129.79924499998455,
+          "population_sd_ms": 11.890618688410223,
+          "median_ms": 127.23600000003353,
+          "min_ms": 117.37200000000303,
+          "max_ms": 200.1494999998249
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 372.11621399999683,
+          "population_sd_ms": 23.662371971446223,
+          "median_ms": 366.3995500000019,
+          "min_ms": 347.5783999999985,
+          "max_ms": 496.28429999999935
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 507.3320600000034,
+          "population_sd_ms": 33.11006545975014,
+          "median_ms": 499.6649500000058,
+          "min_ms": 473.4283000000287,
+          "max_ms": 657.5871000000043
+        }
+      }
+    },
+    {
+      "record_index": 5,
+      "record_sha256": "82b5530c7711b8473af88b82ce20bc25629d84345ca3a1c84f7970fb26f5ae41",
+      "client_sha256": "95e635dcd353e6540e183f21250a846dd8bf535aec00684a79de8aeb19cd3486",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.437230000005002,
+          "population_sd_ms": 1.0716987073337214,
+          "median_ms": 5.238949999999022,
+          "min_ms": 4.626300000003539,
+          "max_ms": 13.88409999999567
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1201.9832899999988,
+          "population_sd_ms": 210.27938709127937,
+          "median_ms": 1139.3813500000397,
+          "min_ms": 1078.079299999983,
+          "max_ms": 2014.8655999999028
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6022790000063833,
+          "population_sd_ms": 0.2654323738063721,
+          "median_ms": 1.527349999960279,
+          "min_ms": 1.3291999999200925,
+          "max_ms": 3.1203000000678003
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1209.0276160000014,
+          "population_sd_ms": 210.23437348105924,
+          "median_ms": 1146.4141999999774,
+          "min_ms": 1084.3212000000058,
+          "max_ms": 2021.871599999955
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.333317000003953,
+          "population_sd_ms": 0.5094484160440781,
+          "median_ms": 5.210150000057183,
+          "min_ms": 4.678099999960978,
+          "max_ms": 7.761799999978393
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 129.24326499999822,
+          "population_sd_ms": 8.362800722679186,
+          "median_ms": 127.98955000005662,
+          "min_ms": 118.39220000000205,
+          "max_ms": 168.7449000000488
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 377.26408200001043,
+          "population_sd_ms": 35.64377805981077,
+          "median_ms": 368.24549999999,
+          "min_ms": 342.1152000001166,
+          "max_ms": 544.7365000001155
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 511.84994800000356,
+          "population_sd_ms": 40.63911948071683,
+          "median_ms": 501.9692000000796,
+          "min_ms": 471.5734999999404,
+          "max_ms": 684.777999999933
+        }
+      }
+    },
+    {
+      "record_index": 6,
+      "record_sha256": "6f5e65052e65619dddc368ec7b70e765605c01e2f0779947e66c4336e26eff36",
+      "client_sha256": "70d26a86c8c12970e96ec3e84c2fa8b1c5770b62684e4ac9ef0120f008257715",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.566917000002431,
+          "population_sd_ms": 0.8520195685678326,
+          "median_ms": 5.3127000000094995,
+          "min_ms": 4.820199999958277,
+          "max_ms": 10.987800000002608
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1150.918163999997,
+          "population_sd_ms": 59.73139057631335,
+          "median_ms": 1137.5033499999845,
+          "min_ms": 1078.655299999984,
+          "max_ms": 1397.2274000000034
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6613720000107424,
+          "population_sd_ms": 0.5036870903807885,
+          "median_ms": 1.4963999999454245,
+          "min_ms": 1.3726000000024214,
+          "max_ms": 5.015800000001036
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1158.1524380000014,
+          "population_sd_ms": 59.94356513526671,
+          "median_ms": 1144.9304999999586,
+          "min_ms": 1085.1695000000764,
+          "max_ms": 1408.8753999999972
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.464561000007307,
+          "population_sd_ms": 0.6843565110209876,
+          "median_ms": 5.261150000005728,
+          "min_ms": 4.7554999999993015,
+          "max_ms": 8.231700000003912
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 129.40835099999924,
+          "population_sd_ms": 12.028696003102457,
+          "median_ms": 126.09775000002992,
+          "min_ms": 117.88370000000577,
+          "max_ms": 203.02019999999902
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 374.74597900000447,
+          "population_sd_ms": 31.908052340947023,
+          "median_ms": 367.0070500000147,
+          "min_ms": 343.27700000000186,
+          "max_ms": 567.2214999999851
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 509.62841700001,
+          "population_sd_ms": 40.009485350598304,
+          "median_ms": 498.84444999997504,
+          "min_ms": 470.18889999999374,
+          "max_ms": 709.9272000000346
+        }
+      }
+    },
+    {
+      "record_index": 7,
+      "record_sha256": "d3866280fad20468074a46e9f77e26b95c8959f7c2c7fefc3aca3920e27527f3",
+      "client_sha256": "58f9e848b1906d065ae4e11056c12c8bdeba09a4090e795aa9f8944e95d9665a",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.520728999995627,
+          "population_sd_ms": 0.8454359355114701,
+          "median_ms": 5.284400000033202,
+          "min_ms": 4.728499999968335,
+          "max_ms": 10.163399999961257
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1168.5871969999941,
+          "population_sd_ms": 114.29778467800409,
+          "median_ms": 1135.2803000000422,
+          "min_ms": 1080.367299999809,
+          "max_ms": 1907.1145999999717
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.650919999989419,
+          "population_sd_ms": 0.37497528931561447,
+          "median_ms": 1.5213499999954365,
+          "min_ms": 1.368599999928847,
+          "max_ms": 3.555099999997765
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1175.764306,
+          "population_sd_ms": 114.53930201417585,
+          "median_ms": 1142.5733499999624,
+          "min_ms": 1088.1685000001453,
+          "max_ms": 1913.9159000000218
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.377876000006145,
+          "population_sd_ms": 0.7026366624500735,
+          "median_ms": 5.22020000001794,
+          "min_ms": 4.7902999999932945,
+          "max_ms": 10.28289999999106
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 129.20339700000775,
+          "population_sd_ms": 9.973534973652857,
+          "median_ms": 127.72854999999981,
+          "min_ms": 118.48380000004545,
+          "max_ms": 193.09600000001956
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 369.7149109999999,
+          "population_sd_ms": 15.395368076163132,
+          "median_ms": 367.3235000000568,
+          "min_ms": 345.9533000001684,
+          "max_ms": 436.09129999997094
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 504.30608699999374,
+          "population_sd_ms": 22.61191264019306,
+          "median_ms": 499.0522500000807,
+          "min_ms": 473.45100000000093,
+          "max_ms": 621.203199999989
+        }
+      }
+    },
+    {
+      "record_index": 8,
+      "record_sha256": "510324cec6751d2ed0f475030facb3579052c2fce9890653fe3162b69a22c442",
+      "client_sha256": "75d867d2b5e3ae143ea759039bb41ac4afdcb9732612a08842803129cee78b36",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.572256000002089,
+          "population_sd_ms": 1.1698822139297478,
+          "median_ms": 5.260099999999511,
+          "min_ms": 4.706899999873713,
+          "max_ms": 12.7548999999417
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1161.1675689999963,
+          "population_sd_ms": 86.00134165571563,
+          "median_ms": 1134.4966000000422,
+          "min_ms": 1070.8893999999855,
+          "max_ms": 1555.6996999999974
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.586880999995119,
+          "population_sd_ms": 0.255036885047605,
+          "median_ms": 1.5181999999913387,
+          "min_ms": 1.3574999999254942,
+          "max_ms": 2.8159999998752028
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1168.3316500000071,
+          "population_sd_ms": 86.21310731633315,
+          "median_ms": 1141.476949999982,
+          "min_ms": 1077.157300000079,
+          "max_ms": 1563.091299999971
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.463538000006593,
+          "population_sd_ms": 0.7456769532063139,
+          "median_ms": 5.224549999984447,
+          "min_ms": 4.801199999987148,
+          "max_ms": 9.168099999893457
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 128.83729400000723,
+          "population_sd_ms": 8.219228276427637,
+          "median_ms": 127.66889999998966,
+          "min_ms": 119.57270000001881,
+          "max_ms": 178.75260000000708
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 370.5870729999972,
+          "population_sd_ms": 21.05194157641251,
+          "median_ms": 367.3333500000881,
+          "min_ms": 348.8671000000322,
+          "max_ms": 518.5420000000158
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 504.897206999997,
+          "population_sd_ms": 26.613258511015342,
+          "median_ms": 499.10284999996657,
+          "min_ms": 474.9240000001155,
+          "max_ms": 654.420700000017
+        }
+      }
+    },
+    {
+      "record_index": 9,
+      "record_sha256": "000f14bfdc0d2d6a284007ce43ed75a5b7c5f371aa4df113bcaf3a31e91d1723",
+      "client_sha256": "05f2a506f4cb68e5b5356460af0c51beca4cf137cdf12d94ff1aa9de85370fd2",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.4130009999992765,
+          "population_sd_ms": 0.8568943598263462,
+          "median_ms": 5.247450000024401,
+          "min_ms": 4.6260999999940395,
+          "max_ms": 12.680300000007264
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1156.9208680000174,
+          "population_sd_ms": 84.28677899036127,
+          "median_ms": 1134.8056999999972,
+          "min_ms": 1075.7427000000607,
+          "max_ms": 1523.7531999999192
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6751830000121117,
+          "population_sd_ms": 0.37164017169571895,
+          "median_ms": 1.5282000000224798,
+          "min_ms": 1.3571000000229105,
+          "max_ms": 3.2985000000335276
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1164.014062000006,
+          "population_sd_ms": 84.32844466061042,
+          "median_ms": 1142.731950000045,
+          "min_ms": 1082.8375000001397,
+          "max_ms": 1531.1762000001036
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.451053999994474,
+          "population_sd_ms": 0.6121057832520206,
+          "median_ms": 5.2691500000037195,
+          "min_ms": 4.713099999993574,
+          "max_ms": 8.999599999981001
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 130.1395869999971,
+          "population_sd_ms": 9.513122606642042,
+          "median_ms": 128.0979000000516,
+          "min_ms": 118.59620000002906,
+          "max_ms": 182.097900000168
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 376.03831299999734,
+          "population_sd_ms": 26.89172959713781,
+          "median_ms": 370.20290000000386,
+          "min_ms": 347.17720000003465,
+          "max_ms": 499.796399999992
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 511.63850000000485,
+          "population_sd_ms": 32.69390342805606,
+          "median_ms": 503.4873999999836,
+          "min_ms": 473.2404000000097,
+          "max_ms": 664.158400000073
+        }
+      }
+    },
+    {
+      "record_index": 10,
+      "record_sha256": "82da8992ee10f063772b653f8550209fc33e1a53d9247c482605c0aa08b3729c",
+      "client_sha256": "b470afe460896b3ccd20da6c6ad19ca697c164bef107e27ee662073f871a67cb",
+      "record_bytes": 1502,
+      "open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.478528999999762,
+          "population_sd_ms": 0.7346891734996892,
+          "median_ms": 5.314500000094995,
+          "min_ms": 4.702999999979511,
+          "max_ms": 10.760400000028312
+        },
+        "open": {
+          "samples": 100,
+          "mean_ms": 1149.4203200000106,
+          "population_sd_ms": 75.54713127049676,
+          "median_ms": 1129.784299999992,
+          "min_ms": 1072.3813000000082,
+          "max_ms": 1478.4610000000102
+        },
+        "evidence_encode": {
+          "samples": 100,
+          "mean_ms": 1.6013780000006954,
+          "population_sd_ms": 0.26783091031370393,
+          "median_ms": 1.5318499999702908,
+          "min_ms": 1.3632000000216067,
+          "max_ms": 3.039500000071712
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 1156.505487999997,
+          "population_sd_ms": 75.6007172544599,
+          "median_ms": 1136.9096999999601,
+          "min_ms": 1079.0709000000497,
+          "max_ms": 1485.2378000000026
+        }
+      },
+      "verify_open": {
+        "record_decode": {
+          "samples": 100,
+          "mean_ms": 5.422260000002861,
+          "population_sd_ms": 0.6262038011718246,
+          "median_ms": 5.214750000042841,
+          "min_ms": 4.789199999999255,
+          "max_ms": 8.729100000055041
+        },
+        "evidence_decode": {
+          "samples": 100,
+          "mean_ms": 128.92804799999948,
+          "population_sd_ms": 7.185019942173389,
+          "median_ms": 128.09304999998858,
+          "min_ms": 119.32839999999851,
+          "max_ms": 158.94439999992028
+        },
+        "verify_open": {
+          "samples": 100,
+          "mean_ms": 371.5447229999995,
+          "population_sd_ms": 20.92955157160882,
+          "median_ms": 368.3329500000109,
+          "min_ms": 343.7938000001013,
+          "max_ms": 500.56099999998696
+        },
+        "total": {
+          "samples": 100,
+          "mean_ms": 505.90431299999176,
+          "population_sd_ms": 24.854333680383302,
+          "median_ms": 500.767450000043,
+          "min_ms": 472.48160000005737,
+          "max_ms": 635.9021000000648
+        }
+      }
+    }
+  ]
+}

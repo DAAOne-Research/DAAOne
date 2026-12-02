@@ -1,0 +1,217 @@
+{
+  "description": "SHA-256 of the distributed input bytes. Decoded digests refer to uncompressed contents. The pooled reports and all four reference outputs match the paper archive.",
+  "files": [
+    {
+      "path": "aggregate-paper.mjs",
+      "sha256": "3dd50b5b4763bdccdab8a42abb131ed1ae4c25eeab2fc364f870066f03a46376"
+    },
+    {
+      "path": "client-cold-epoch-10-mcl-win-20261201.json.gz",
+      "sha256": "a45985a180345bf8d1b7cae96c9b472331907ca882ae867f2e613f496eda3301",
+      "content_sha256": "6d7101140aec9645be2d4605b45a0e999efc120769ca35a29c512423b5442000"
+    },
+    {
+      "path": "eager/control-index.json.gz",
+      "sha256": "0f1d8ddc842a165fb5aa42eb926b302dcffc25b1ed9bfe448274779f0ac8287a",
+      "content_sha256": "e0c638288fb243f1ea7c54fda61279e58cc1e15ff1f39fda71052633a842b5f9"
+    },
+    {
+      "path": "eager/plan.json",
+      "sha256": "4046a5e07dfc00b66dc060ca68d654f331b509f6f433f8ef41f874fda7faf11d"
+    },
+    {
+      "path": "eager/raw/eager-m100-r1-3.json.gz",
+      "sha256": "3000561b7cc3247bd6ebb5163cf6d933bb2990651075fb4a1eba86d183f92662",
+      "content_sha256": "4a615e396139ed930ae3d480580ca519a5248629b5df3d2c9458135083528591"
+    },
+    {
+      "path": "eager/raw/eager-m100-r10-10.json.gz",
+      "sha256": "1ad5bc98b9594db71ab3205ca463d5fa755f9cb094558ae78cb7e526203752f1",
+      "content_sha256": "4b35c4039133c8d41fa1fd4a21a51e2cd92c24135c36a395dcdb1ee620de84a6"
+    },
+    {
+      "path": "eager/raw/eager-m100-r4-6.json.gz",
+      "sha256": "778bfe8b88ac3b8524f0e88f199ba1838a67ac73a109c3b74b85218482562fd6",
+      "content_sha256": "da71fd22d0c33441958d5df8be639ad55c04727a6a4d2ffe762da19703f603a8"
+    },
+    {
+      "path": "eager/raw/eager-m100-r7-9.json.gz",
+      "sha256": "7ac08a8493c8eda25912780800073727da13cc7d5e69523c0903445b1920396d",
+      "content_sha256": "292931a246145862ae4e492a924c340d310d3dd0efb923017711f20fdf39eb40"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r1-3.json.gz",
+      "sha256": "0f4467bde598204eafdd6766da54b6f4cd7f62be028ad143f5a054708799b530",
+      "content_sha256": "c1fcc57e4254ac5029613a98ca48bc07486e15838579cefcfef7febbd8b73875"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r10-12.json.gz",
+      "sha256": "818ceb9fcc9c88cee9511db1dd8b458f85a1fbe6d660a4ad16cc458357cbeab7",
+      "content_sha256": "ff3ae18609235d27d54fa730f419aff8ba86d956ae278c45f3440ca1499791f5"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r13-15.json.gz",
+      "sha256": "d9af846dcab84c6ba7ee3bb29ecc58eef484cf203f11d528be189cbbda034f03",
+      "content_sha256": "7d253dd6b9a4512a5cb97ea8651f0fbfbcb0aa600f8ae86e7c2f83b00cc9b859"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r16-18.json.gz",
+      "sha256": "71397f3a67b3c1da7c6d0027db60f6692b93fc036f8189ee2a9d174f45d5b18d",
+      "content_sha256": "b262673945c25bb2229e5b9a24129cd56e24cdf57db5a6134d08a39b734b5188"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r19-20.json.gz",
+      "sha256": "4e75b3e5c870e26f8cab0cb63c9c9c7638f5d878448e4188ce81a48086918717",
+      "content_sha256": "a8be643437cf6615d5d082ead9fdeae605ab260d4b90ef67c940514b17c48408"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r4-6.json.gz",
+      "sha256": "545efbe5c9073bbf28c2f9ae5ca308ee1530e59203ddb84aaa018ecd824a4fec",
+      "content_sha256": "82a049e72b31d53c2ce4263722e13b69b1c6da938742ceac85443a2cf8ddfc8e"
+    },
+    {
+      "path": "eager/raw/eager-m1600-r7-9.json.gz",
+      "sha256": "ece2c7ddce8740d19193f62547a3ea3d081eb987ebb5b3e26ba1358fe769c86d",
+      "content_sha256": "a59a1e778f2686c5b386f14ef501420e75438b946472e4f1464a62fc2f2adbb5"
+    },
+    {
+      "path": "eager/raw/eager-m200-r1-3.json.gz",
+      "sha256": "b7208a5b85729e360d991bb413fb97402eeb0fe9bedff64b8ea3486490524ab8",
+      "content_sha256": "729983cb13fc255d9918b250ae8ac67226eca2f2d27e8f2d6a202c526b84d353"
+    },
+    {
+      "path": "eager/raw/eager-m200-r10-10.json.gz",
+      "sha256": "efb41dc86637a627eb809bd9d0c7c79b69b2bfc4a41a9040795abc825ebbc184",
+      "content_sha256": "285e06ff930f1fd9051cc042f522e122eb15d165089252827bc5f1ac9c9a7bb5"
+    },
+    {
+      "path": "eager/raw/eager-m200-r4-6.json.gz",
+      "sha256": "5a59bbfa7e1b1091f72991451eb0bfaacfc92eecad04401a7f9dddd152bd13d3",
+      "content_sha256": "afa1f8b3643acb967bcc2b68c820d97726bf37915b3f65a0d1db802c21cd523b"
+    },
+    {
+      "path": "eager/raw/eager-m200-r7-9.json.gz",
+      "sha256": "6e09d147d7ee39c4cc6e8263b471f174c234dc4639f72afdd87fcd8d154eb429",
+      "content_sha256": "6be45065400b714ef2c9e878da08c709128ac1a2dfea90166c46208f5d45f9e7"
+    },
+    {
+      "path": "eager/raw/eager-m400-r1-3.json.gz",
+      "sha256": "44123be381a50b6c66c3d79674c80d9df63ae827f0712772ecb487447f9437fe",
+      "content_sha256": "0c87f4a8008f8fd87d3942b9f3a231ca112d1530513bb8e9d4acb4422f576989"
+    },
+    {
+      "path": "eager/raw/eager-m400-r10-10.json.gz",
+      "sha256": "c947ddc6e4d39058bc921bef376ee0cca36aa0d1f3fe541b37d60bb6090b810a",
+      "content_sha256": "98e8e28671551d713e581fffb176d1e248198424d64617e4929639785a73605c"
+    },
+    {
+      "path": "eager/raw/eager-m400-r4-6.json.gz",
+      "sha256": "2266fa56084da37e1bb6d87f08dcb731949c1885eeb396278f60f8b717861208",
+      "content_sha256": "356dc388cb07922648970c09535d405ac311ede4812ed4581699ff9c83d4fc48"
+    },
+    {
+      "path": "eager/raw/eager-m400-r7-9.json.gz",
+      "sha256": "a77fafbd1fba21f8a18156343881c7fc8e4008986242b1c3d76686b7f4940518",
+      "content_sha256": "d1aaac5579250d9cddc7430a6b876abf3a2cde42c543bc83d0c438003f9bff64"
+    },
+    {
+      "path": "eager/raw/eager-m50-r1-3.json.gz",
+      "sha256": "e7b1751c5c101aba9352137bf3736f1a4672b39d11b59a55932ed6d9dd5d2848",
+      "content_sha256": "5417212ce691a02cfdcadeb7e3ab00ca1cafcd523744aa759d91c2fea890a9ba"
+    },
+    {
+      "path": "eager/raw/eager-m50-r10-10.json.gz",
+      "sha256": "c5e51ee392ce1a69b15db961d5062d2391d5d0817f360c383f3b308c3c7898ac",
+      "content_sha256": "cd7f39c04bcb1383a47d88b61bd1d33eb1bc27a770afbacdc8bfc195f7b530f3"
+    },
+    {
+      "path": "eager/raw/eager-m50-r4-6.json.gz",
+      "sha256": "c12fb2286760623f990cff23ae11a7d0945efa4b8281c69fd7f683f371c73885",
+      "content_sha256": "569693d2fb9c50eb2e1f88f35e3172bd078de8dfffe4e4391708deba7a68a0e3"
+    },
+    {
+      "path": "eager/raw/eager-m50-r7-9.json.gz",
+      "sha256": "79d1d8de7920ada8ee39425d3e3ce5bbde09ac644eed848178e2affbc2b1b9a8",
+      "content_sha256": "fb3cc60547ea41f6abea7167198129a88e1050b3d8f828143f7b70c47b166cac"
+    },
+    {
+      "path": "eager/raw/eager-m800-r1-3.json.gz",
+      "sha256": "5ff3c30702ef8b75be509b288d696392cfd04fb3c3c673583294f06737d9fcd5",
+      "content_sha256": "7d00671799b48c93b853e86a68ab65aa6c982e85d1cf3289fa81791ada460615"
+    },
+    {
+      "path": "eager/raw/eager-m800-r10-10.json.gz",
+      "sha256": "3a88aea4e3ca8cb89bf85c755e412b43b4446f56c5c1a93856a7b4d583eabbb3",
+      "content_sha256": "c9a3ef807d441bdb3aa0e22452bd4571e6e75b51d9e6afdd05b6e8acc747e7a6"
+    },
+    {
+      "path": "eager/raw/eager-m800-r4-6.json.gz",
+      "sha256": "c5132c426995b28270c39ca25fe869169da58f4617d0c64829ead516c3b037c9",
+      "content_sha256": "fe86746bfe20cf96a3f41c3d5fc42e9d1f45592b0c5efbcfd702032d242a8c09"
+    },
+    {
+      "path": "eager/raw/eager-m800-r7-9.json.gz",
+      "sha256": "2af3443cce4a19f8c8eafe4dfdaf7e380e54487815fc6ed679817ac9a1bf7fc8",
+      "content_sha256": "53a05a3f217504fd60098f714e3a6e38e81eca82f2fd360014652d707acec422"
+    },
+    {
+      "path": "opening/samples.jsonl.gz",
+      "sha256": "08e7a77e36d6c8526ce64451c378de30567deffa089456f5b13f074bf965ea08",
+      "content_sha256": "3d76b461ae4cca85ad5d59b7ea3bda7e7e98ff94c21639f3339e989d97670d02"
+    },
+    {
+      "path": "opening/summary.json",
+      "sha256": "5c39ed5bc55bf4502dcab29863aa0612cc51c762357507a7899750dc6c3158b3"
+    },
+    {
+      "path": "pressure/pressure-index.json",
+      "sha256": "4a089d128ea40a33735829b295cc51a78fd2238f17624deef6119021c15d6a15"
+    },
+    {
+      "path": "pressure/pressure-new.json.gz",
+      "sha256": "21d6017f4163f03a6ab186553ec691ea4344a2dfef306559a4c8d3faedb9d9d6",
+      "content_sha256": "9b7d4029191923a6d2eb133204ed5cd7c12f7a6c82e9a1e27f42d60ec7d09113"
+    },
+    {
+      "path": "standard-at-1000-batch30-mcl-win-20261201.json.gz",
+      "sha256": "2b0d9dcdc83d5b6bb035bcc47dc9df32f60b8233752588f747ff40b43f1528ef",
+      "content_sha256": "f786ecd05ccd124876ca6c77cfa18f66d7f5d75304f3d5a2386f090853b1eda6"
+    }
+  ],
+  "historical_session": {
+    "source": "../data/demand.json",
+    "stored_sha256": "d7735dc4e9da7d0eeef5b2c5ee7deebe4d540546bc26c4c9cc4a6dd5f87595ba"
+  },
+  "aggregate_inputs": {
+    "standard-at-1000-batch30-mcl-win-20261201.json": {
+      "public_sha256": "f786ecd05ccd124876ca6c77cfa18f66d7f5d75304f3d5a2386f090853b1eda6",
+      "original_sha256": "73f6cf4a81a248f1cb06d6def647591d45d8de05646f33f83957b4892a5e5b6b"
+    },
+    "client-cold-epoch-10-mcl-win-20261201.json": {
+      "public_sha256": "6d7101140aec9645be2d4605b45a0e999efc120769ca35a29c512423b5442000",
+      "original_sha256": "f1c1f75037c3dcbaa94e1516e16f3fd518350ab86713256a9d43b075003756f7"
+    },
+    "eager/control-merged.json": {
+      "public_sha256": "be4fb39ab5fec46cbcd6d3dda53d4349e7f097977a873631e8fd0bccab6f7825",
+      "original_sha256": "be4fb39ab5fec46cbcd6d3dda53d4349e7f097977a873631e8fd0bccab6f7825"
+    },
+    "pressure/pressure-merged.json": {
+      "public_sha256": "f6d8526f5288b313e70b6bd8f5aca227175e81a2bb0c4c7bec2af821bb21e54b",
+      "original_sha256": "39b8674cf63cef0d5b2fa35fff262565bc9f0891b410f0ac0f6324301e06ccc3"
+    },
+    "opening/samples.jsonl": {
+      "public_sha256": "3d76b461ae4cca85ad5d59b7ea3bda7e7e98ff94c21639f3339e989d97670d02",
+      "original_sha256": "3d76b461ae4cca85ad5d59b7ea3bda7e7e98ff94c21639f3339e989d97670d02"
+    },
+    "opening/summary.json": {
+      "public_sha256": "5c39ed5bc55bf4502dcab29863aa0612cc51c762357507a7899750dc6c3158b3",
+      "original_sha256": "5c39ed5bc55bf4502dcab29863aa0612cc51c762357507a7899750dc6c3158b3"
+    }
+  },
+  "expected_outputs": {
+    "evaluation-performance-data.csv": "7a2c5f6fe31a3932ae30bb614312d3327d460c4a48a0af7ea98df9ad0fa1427c",
+    "token-cost-table-data.json": "3ae655563308efe35be493a7c0a3d114934ff5d9ba590358674b17e8ccdcc067",
+    "paper-values.json": "82c74bdd5ab8b021132c2e5f6fe28a49696e1b5709bee5b8c6fda512531553d9",
+    "sources.json": "c91bad5a190fe1b2024b6204c1c65271ac7323646d8fe75fc662b8f3e71f5e64"
+  }
+}

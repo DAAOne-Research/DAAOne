@@ -6,6 +6,7 @@ import { performance } from 'node:perf_hooks';
 import { parseArgs } from 'node:util';
 
 import { keygenBaselineUser } from './baseline.mjs';
+import { summarize, summarizeTransition } from './control-statistics.mjs';
 import {
   BACKEND, G1, G2, PAIRING_BACKEND, POINT_WASM_ENABLED, VECTOR_MILLER_ENABLED,
 } from './crypto.mjs';
@@ -26,6 +27,7 @@ const { values: options } = parseArgs({
     schemes: { type: 'string', default: 'da2one,epoch_signature,gvrf_key_rotation_reissue' },
     verifiers: { type: 'string', default: '2' },
     runs: { type: 'string', default: '3' },
+    'policy-rounds': { type: 'string' },
     'reuse-registered': { type: 'boolean' },
     output: { type: 'string' },
     'allow-algebra-test': { type: 'boolean' },
@@ -46,6 +48,9 @@ assert.ok(schemes.every((scheme) => supportedSchemes.includes(scheme)), `Choose 
 const verifierCount = positiveInteger(options.verifiers);
 const runs = positiveInteger(options.runs);
 const reuseRegistered = Boolean(options['reuse-registered']);
+const policyRounds = positiveInteger(options['policy-rounds'] ?? options.runs);
+assert.ok(policyRounds >= runs, '--policy-rounds must cover every measured round');
+assert.ok(options['policy-rounds'] === undefined || reuseRegistered, '--policy-rounds requires --reuse-registered');
 const changes = options.changes ?? '1,10%';
 const eligibleCounts = options.eligible === undefined ? null : [...new Set(
   options.eligible.split(',').map((value) => value === '0' ? 0 : positiveInteger(value)),
@@ -64,7 +69,7 @@ const changeSizes = changes.split(',').map((value) => {
 assert.ok(BACKEND !== 'algebra-test' || options['allow-algebra-test'],
   'Use real BLS12-381 for measurements; --allow-algebra-test permits a correctness smoke test.');
 
-const changeProbeSets = Array.from({ length: reuseRegistered ? runs : 1 }, (_, run) => {
+const changeProbeSets = Array.from({ length: reuseRegistered ? policyRounds : 1 }, (_, run) => {
   const suffix = reuseRegistered ? `-${run}` : '';
   return {
     perVerifier: Array.from({ length: verifierCount }, (_, index) => ({
@@ -331,26 +336,6 @@ function runControlTrial(scheme, registered, changed, fixture, setupMs, probeSet
   };
 }
 
-function summarize(samples) {
-  const sorted = [...samples].sort((a, b) => a - b);
-  const lower = sorted[Math.floor((sorted.length - 1) / 2)];
-  const upper = sorted[Math.floor(sorted.length / 2)];
-  return { median: (lower + upper) / 2, min: sorted[0], max: sorted.at(-1), samples };
-}
-
-function summarizeTransition(results, direction) {
-  const samples = results.map((result) => result[direction]);
-  return {
-    update_ready_ms: summarize(samples.map(({ update }) => update.elapsed_ms)),
-    issuer_verifiers_prepared_ms: summarize(samples.map((sample) => sample.issuer_verifiers_prepared_ms)),
-    first_eligible_redemption_ms: summarize(samples.map(({ first_eligible_redemption: first }) => first.since_transition_start_ms)),
-    first_retained_redemption_ms: summarize(samples.map(({ first_eligible_redemption: first }) => first.since_transition_start_ms)),
-    first_redemption_after_update_return_ms: summarize(samples.map(({ first_eligible_redemption: first }) => first.since_update_returned_ms)),
-    checked_effect_ms: summarize(samples.map(({ to_checked_effect_ms }) => to_checked_effect_ms)),
-    probe_ms: summarize(samples.map(({ probe_ms }) => probe_ms)),
-  };
-}
-
 function runChangeCases(cases, registered) {
   const changedCounts = [...new Set(changeSizes.map(({ count, percent }) => count ?? Math.ceil(registered * percent / 100)))];
   assert.ok(changedCounts.every((count) => count < registered), 'each trial requires an unaffected user');
@@ -505,7 +490,7 @@ const report = {
     pbb_update_window: PBB_UPDATE_WINDOW,
   },
   config: {
-    schemes, runs_per_scheme: runs, verifier_contexts: verifierCount,
+    schemes, runs_per_scheme: runs, verifier_contexts: verifierCount, policy_tags: tags.length,
     ...(eligibleCounts ? { eligible_counts: eligibleCounts } : { changes, reuse_registered: reuseRegistered }),
   },
   command: ['node', 'bench-control.mjs', ...process.argv.slice(2)],
