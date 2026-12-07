@@ -150,3 +150,32 @@ export function redeemVerify(context, commitment, nonce, response) {
     return false;
   }
 }
+
+export function proveOpening(issuerPublic, openerPublic, record, userKey, secret) {
+  const token = record?.context?.token;
+  if (!isUserKey(userKey) || !isOpenerKey(openerPublic) || !isWitness(secret) ||
+      !token || !isG1(token.c1) || !isG1(token.c2, true) ||
+      !mul(G1, secret).equals(openerPublic[0]) ||
+      !token.c2.subtract(mul(token.c1, secret)).equals(userKey[1])) {
+    throw new TypeError('Invalid opening statement or witness');
+  }
+  const mask = randomMask();
+  const t1 = mul(G1, mask);
+  const t2 = mul(token.c1, mask);
+  const challenge = hashScalar('open', issuerPublic, openerPublic, record, userKey, t1, t2);
+  return [challenge, mod(mask + challenge * secret)];
+}
+
+export function verifyOpening(issuerPublic, openerPublic, record, userKey, proof) {
+  try {
+    const token = record?.context?.token;
+    if (!isUserKey(userKey) || !isOpenerKey(openerPublic) || !isScalarProof(proof) ||
+        !token || !isG1(token.c1) || !isG1(token.c2, true)) return false;
+    const [challenge, response] = proof;
+    const t1 = reconstruct(G1, response, openerPublic[0], challenge);
+    const t2 = reconstruct(token.c1, response, token.c2.subtract(userKey[1]), challenge);
+    return challenge === hashScalar('open', issuerPublic, openerPublic, record, userKey, t1, t2);
+  } catch {
+    return false;
+  }
+}

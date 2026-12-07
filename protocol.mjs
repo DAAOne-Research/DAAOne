@@ -4,7 +4,7 @@ import {
   invert, isG1, isG2, isGT, mod, mul, mulPublic, pair, pairProductEqual, scalarRandom,
 } from './crypto.mjs';
 import {
-  proveUser, redeemCommit, redeemVerify, verifyUser,
+  proveOpening, proveUser, redeemCommit, redeemVerify, verifyOpening, verifyUser,
 } from './proofs.mjs';
 import { PGen, PPrv, PVer } from './crs.mjs';
 import {
@@ -236,9 +236,7 @@ export function verifyOpen(deployment, record, userKey, proof) {
   try {
     const context = verifyRedemptionTranscript(deployment, record);
     const canonicalRecord = { ...record, context };
-    return PVer(deployment.openingCrs, [
-      'opening', [deployment.issuerPublic, deployment.openerPublic, canonicalRecord, userKey],
-    ], proof);
+    return verifyOpening(deployment.issuerPublic, deployment.openerPublic, canonicalRecord, userKey, proof);
   } catch {
     return false;
   }
@@ -326,7 +324,6 @@ export function generateOpenerKeys() {
 
 export function setup({ storage = createMemoryStore(), crs = {}, signedAuthorization = false } = {}) {
   const authorizationCrs = crs.authorization ?? PGen('authorization');
-  const openingCrs = crs.opening ?? PGen('opening');
   const { issuerPublic, signingSecrets } = generateIssuerKeys(authorizationCrs);
   const { openerPublic, openerSecrets: [firstOpenerSecret] } = generateOpenerKeys();
   const epochSigningSecrets = signedAuthorization ? Array.from({ length: 4 }, () => scalarRandom()) : null;
@@ -418,12 +415,12 @@ export function setup({ storage = createMemoryStore(), crs = {}, signedAuthoriza
       const publicPoint = c2.subtract(mul(c1, firstOpenerSecret));
       requireProtocol(isG1(publicPoint), 'opening recovered an invalid user key');
       const userKey = Object.freeze([G1, publicPoint, hashToG1(publicPoint)]);
-      const statement = ['opening', [issuerPublic, openerPublic, { ...record, context }, userKey]];
-      return { userKey, proof: PPrv(openingCrs, statement, firstOpenerSecret) };
+      const canonicalRecord = { ...record, context };
+      return { userKey, proof: frozenProof(proveOpening(issuerPublic, openerPublic, canonicalRecord, userKey, firstOpenerSecret)) };
     },
   });
   const deployment = withPublicState({
-    issuerPublic, openerPublic, authorizationCrs, openingCrs, ...signedConfig,
+    issuerPublic, openerPublic, authorizationCrs, ...signedConfig,
   }, storage, { issuer, opener });
   return deployment;
 }

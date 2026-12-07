@@ -374,10 +374,12 @@ export const wire = Object.freeze({
   signedRecord: codec((writer, record) => writeRecord(writer, record, true),
     (reader, publicContext) => readRecord(reader, publicContext, true)),
   opened: codec((writer, opened) => {
+    const [challenge, response] = tuple(opened.proof, 2);
     writePublicKey(writer, opened.userKey);
-    writeValue(writer, opened.proof);
+    writer.scalar(challenge);
+    writer.scalar(response);
   }, (reader) => ({
-    userKey: readPublicKey(reader), proof: readValue(reader),
+    userKey: readPublicKey(reader), proof: [reader.scalar(), reader.scalar()],
   })),
   epochHeader: codec((writer, header) => {
     writer.epoch(header.epoch);

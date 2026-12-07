@@ -68,7 +68,7 @@ function acceptedRecords() {
   const tag = Buffer.from('document:read');
   const policy = policyFor(tag);
   const deployment = setup({ crs: {
-    authorization: PGen('authorization'), opening: PGen('opening'),
+    authorization: PGen('authorization'),
   } });
   const { issuer, issuerPublic } = deployment;
   issuer.advanceEpoch(1);
@@ -110,10 +110,10 @@ function measurePair(deployment, { recordBytes, clientHash }) {
     return { record_decode: record.ms, evidence_decode: evidence.ms, verify_open: verify.ms };
   });
   const { bytes, ...openingPhases } = opening.value;
-  // The wire evidence starts with three compressed G1 points, followed by a length-prefixed proof.
+  // The wire evidence is three compressed G1 points (144 B) followed by two 32 B scalars (64 B).
   assert.equal(sha256(bytes.subarray(0, 144)), clientHash, 'opening must identify the registered client');
-  const proofBytes = bytes.readUInt32BE(144);
-  assert.equal(bytes.length, 148 + proofBytes);
+  const proofBytes = 64;
+  assert.equal(bytes.length, 144 + proofBytes);
   return {
     open: { ...openingPhases, total: opening.ms },
     verify_open: { ...verification.value, total: verification.ms },
