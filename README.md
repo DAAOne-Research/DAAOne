@@ -2,7 +2,7 @@
 
 DA²One is a GVRF-based anonymous token scheme with per-client authorization updates and publicly verifiable opening. The prototype includes Original GVRF for ordinary token operations and compares authorization updates with Epoch signatures and GVRF with key rotation.
 
-[Read the full paper (PDF)](./DAAOne-full-version.pdf)
+[Read the full paper (PDF)](./APass-full-version.pdf)
 
 ## Reproduce the paper results
 
